@@ -1,0 +1,279 @@
+/* module-b-generator.css：模块B 效果二“生成我的一张剪纸” */
+
+.generator-section {
+  width: min(1400px, 100%);
+  margin: 0 auto;
+  padding: 72px 32px;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(184, 50, 50, 0.06), transparent 28%),
+    radial-gradient(circle at 86% 18%, rgba(201, 161, 74, 0.12), transparent 30%),
+    linear-gradient(135deg, #fff9ef 0%, #f8f1e7 100%);
+}
+
+.generator-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.82fr) minmax(520px, 1.18fr);
+  gap: 26px;
+  align-items: stretch;
+}
+
+.generator-panel,
+.generator-canvas-card,
+.generator-note-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(140, 31, 40, 0.16);
+  border-radius: 28px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 250, 243, 0.96));
+  box-shadow: 0 18px 45px rgba(70, 35, 20, 0.12);
+}
+
+.generator-panel {
+  padding: 26px;
+}
+
+.generator-panel::before,
+.generator-canvas-card::before,
+.generator-note-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(140, 31, 40, 0.045), transparent 40%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(140, 31, 40, 0.017) 0,
+      rgba(140, 31, 40, 0.017) 1px,
+      transparent 1px,
+      transparent 12px
+    );
+}
+
+.generator-panel > *,
+.generator-canvas-card > *,
+.generator-note-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.generator-panel .eyebrow,
+.generator-note-card .eyebrow {
+  margin: 0 0 8px;
+  color: #c9a14a;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.generator-panel h2,
+.generator-note-card h2 {
+  margin: 0 0 12px;
+  color: #8c1f28;
+  font-size: 30px;
+}
+
+.generator-panel p,
+.generator-note-card p {
+  margin: 0 0 16px;
+  color: #5b4b43;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.control-group {
+  margin-top: 18px;
+}
+
+.control-group label,
+.control-title {
+  display: block;
+  margin-bottom: 8px;
+  color: #8c1f28;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.generator-panel select {
+  width: 100%;
+  height: 44px;
+  border: 1px solid rgba(140, 31, 40, 0.18);
+  border-radius: 14px;
+  padding: 0 12px;
+  outline: none;
+  background: rgba(255, 253, 249, 0.94);
+  color: #2f2a27;
+  font-size: 14px;
+}
+
+.generator-panel select:focus {
+  border-color: #b83232;
+  box-shadow: 0 0 0 3px rgba(184, 50, 50, 0.10);
+}
+
+.motif-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.motif-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 9px 10px;
+  border: 1px solid rgba(140, 31, 40, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 253, 249, 0.82);
+  color: #4d4038;
+  cursor: pointer;
+  user-select: none;
+}
+
+.motif-option input {
+  accent-color: #8c1f28;
+}
+
+.generator-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.generator-actions button,
+.generator-actions a {
+  display: inline-grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 999px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+#generatePaperCutBtn {
+  color: #fff;
+  background: linear-gradient(135deg, #8c1f28, #d66a5a);
+}
+
+#downloadPaperCutBtn {
+  color: #8c1f28;
+  background: rgba(184, 50, 50, 0.10);
+}
+
+.generator-canvas-card {
+  display: grid;
+  grid-template-rows: auto minmax(520px, 1fr) auto;
+  padding: 18px;
+}
+
+.generator-canvas-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 2px 4px 12px;
+}
+
+.generator-canvas-header h2 {
+  margin: 0;
+  color: #8c1f28;
+  font-size: 22px;
+}
+
+.generator-canvas-header span {
+  color: #78685f;
+  font-size: 13px;
+}
+
+.generator-canvas-wrap {
+  position: relative;
+  min-height: 540px;
+  overflow: hidden;
+  border: 1px solid rgba(140, 31, 40, 0.14);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.32), transparent 32%),
+    linear-gradient(135deg, #fffaf1, #f2e1d1);
+}
+
+#paperCutGeneratorCanvas {
+  width: 100%;
+  height: 100%;
+  min-height: 540px;
+  display: block;
+}
+
+.generator-caption {
+  margin: 12px 4px 0;
+  color: #5b4b43;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.generator-note-card {
+  margin-top: 26px;
+  padding: 24px 26px;
+}
+
+.generator-logic-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.generator-logic-item {
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(184, 50, 50, 0.08);
+  color: #4d4038;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.generator-logic-item strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #8c1f28;
+}
+
+@media (max-width: 1080px) {
+  .generator-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .generator-canvas-card {
+    grid-template-rows: auto minmax(480px, 1fr) auto;
+  }
+
+  .generator-logic-grid {
+    grid-template-columns: repeat(2, minmax(160px, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .generator-section {
+    padding: 56px 18px;
+  }
+
+  .motif-grid,
+  .generator-logic-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .generator-canvas-card {
+    padding: 14px;
+  }
+
+  .generator-canvas-wrap,
+  #paperCutGeneratorCanvas {
+    min-height: 420px;
+  }
+}

@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>纸上生花：中国剪纸非遗多维信息可视化 · 模块A</title>
+
+  <!-- 公共图表库：整个项目只引入一次 ECharts -->
+  <script src="./libs/echarts.min.js"></script>
+
+  <!-- 只有图表1中国地图需要 china.js -->
+  <script src="./libs/china.js"></script>
+
+  <!-- 公共整合样式 -->
+  <link rel="stylesheet" href="./css/integrated-main.css" />
+  <link rel="stylesheet" href="./css/module-b-paperbloom.css" />
+  <link rel="stylesheet" href="./css/module-b-generator.css" />
+  <link rel="stylesheet" href="./css/module-b-motif-gene.css" />
+  <link rel="stylesheet" href="./css/module-b-transition.css" />
+
+  <!-- 四个图表各自样式 -->
+  <link rel="stylesheet" href="./css/chart1-region.css" />
+  <link rel="stylesheet" href="./css/chart2-timeline.css" />
+  <link rel="stylesheet" href="./css/chart3-inheritor.css" />
+  <link rel="stylesheet" href="./css/chart4-style-relation.css" />
+</head>
+<body>
+  <nav class="site-nav">
+    <a href="#top">首页</a>
+    <a href="#culture-intro">文化背景</a>
+    <a href="#moduleb-paperbloom">模块B 动态窗花</a>
+    <a href="#moduleb-generator">模块B 数字窗花</a>
+    <a href="#moduleb-motif-gene">模块B 纹样基因</a>
+    <a href="#moduleb-transition">模块B 转场叙事</a>
+    <a href="#modulea-intro">模块A 数据分析</a>
+    <a href="#chart1-region">图表1 地域分布</a>
+    <a href="#chart2-timeline">图表2 批次演进</a>
+    <a href="#chart3-inheritor">图表3 传承人画像</a>
+    <a href="#chart4-style-relation">图表4 风格关系</a>
+  </nav>
+
+  <header class="hero" id="top">
+    <canvas id="paperBloomCanvas" aria-hidden="true"></canvas>
+
+    <div class="hero-content">
+      <p class="eyebrow">Paper Cutting · Intangible Cultural Heritage</p>
+      <h1>纸上生花：中国剪纸非遗多维信息可视化</h1>
+      <p>
+        以红纸、镂空、对称和民俗纹样为视觉核心，用代码生成一朵从中心生长的动态窗花。
+        鼠标移动时，纹样会产生轻微呼吸、旋转和扩散，象征传统剪纸在数字媒介中的重新绽放。
+      </p>
+
+      <div class="paperbloom-controls" aria-label="窗花对称折数控制">
+        <button type="button" data-bloom-folds="4">4 折</button>
+        <button type="button" data-bloom-folds="6">6 折</button>
+        <button type="button" data-bloom-folds="8" class="active">8 折</button>
+        <button type="button" data-bloom-folds="12">12 折</button>
+      </div>
+      <p class="paperbloom-hint">移动鼠标可触发窗花呼吸、旋转与扩散效果</p>
+    </div>
+  </header>
+
+  
+  <section class="culture-section" id="culture-intro">
+    <div class="info-grid">
+      <div class="info-card">
+        <p class="eyebrow">Part 1 · Culture Context</p>
+        <h2>非遗文化背景介绍</h2>
+        <p>
+          中国剪纸以剪刀或刻刀在纸上剪刻纹样，常用于窗花、喜花、礼俗装饰和节庆空间营造。
+          它既是民间生活的视觉记忆，也是地域审美、手工技艺与民俗信仰的综合表达。
+        </p>
+        <p>
+          本作品以“中国剪纸”为主题，将宏观数据分析与微观纹样生成结合：模块 A 展示项目分布、
+          批次演进、传承人画像和流派关系；模块 B 则用代码重构剪纸的对称、镂空和民俗纹样。
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h2>视觉提取方向</h2>
+        <div class="feature-list">
+          <div class="feature-item"><strong>对称：</strong>通过 4、6、8、12 折旋转复制形成窗花结构。</div>
+          <div class="feature-item"><strong>镂空：</strong>使用 Canvas 复合模式擦除图形，模拟剪纸留白。</div>
+          <div class="feature-item"><strong>红纸：</strong>以朱砂红、大红、绛红构成主色，保留民俗视觉识别。</div>
+          <div class="feature-item"><strong>纹样：</strong>融入福字、花叶、鱼、蝶、锯齿纹等吉祥符号。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <section class="moduleb-section" id="moduleb-paperbloom">
+    <div class="moduleb-grid">
+      <div class="moduleb-card">
+        <p class="eyebrow">Part 2 · Module B</p>
+        <h2>效果一：“纸上生花”动态窗花</h2>
+        <p>
+          该效果使用 HTML5 Canvas 实现，不依赖额外图形素材。程序先绘制红色剪纸主体，
+          再通过 <strong>destination-out</strong> 复合模式擦除中心福字、月牙孔、圆孔和锯齿孔，
+          从而形成“镂空剪纸”的视觉效果。
+        </p>
+        <p>
+          动画从中心向外生长，模拟窗花逐渐展开的过程；用户可点击不同折数按钮切换对称结构，
+          鼠标移动时窗花会轻微旋转、呼吸与扩散。
+        </p>
+        <div class="feature-list">
+          <div class="feature-item"><strong>代码表现：</strong>旋转复制 + 贝塞尔曲线 + Canvas 镂空。</div>
+          <div class="feature-item"><strong>文化寓意：</strong>福字、鱼纹、蝶纹对应吉祥、年年有余与生命繁盛。</div>
+          <div class="feature-item"><strong>交互方式：</strong>折数切换、鼠标移动触发动态反馈。</div>
+        </div>
+      </div>
+
+      <div class="paperbloom-preview">
+        <canvas id="paperBloomPreviewCanvas" aria-label="动态窗花预览"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  
+  <section class="generator-section" id="moduleb-generator">
+    <div class="generator-layout">
+      <aside class="generator-panel">
+        <p class="eyebrow">Part 2 · Module B</p>
+        <h2>生成我的一张剪纸</h2>
+        <p>
+          选择地域风格、对称折数、纹样元素、密度和色彩方案，系统会自动生成一张独特的数字窗花。
+          这个部分用于表现“非遗数字化创新”：传统纹样不再只是静态展示，而是可以被用户参与、组合和再创造。
+        </p>
+
+        <div class="control-group">
+          <label for="generatorStyle">地域风格</label>
+          <select id="generatorStyle">
+            <option value="north">北方粗犷</option>
+            <option value="south">南方细腻</option>
+            <option value="yuxian">彩色蔚县</option>
+            <option value="ethnic">民族图腾</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="generatorFolds">对称数量</label>
+          <select id="generatorFolds">
+            <option value="4">4 折</option>
+            <option value="6">6 折</option>
+            <option value="8" selected>8 折</option>
+            <option value="12">12 折</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <div class="control-title">纹样元素</div>
+          <div class="motif-grid">
+            <label class="motif-option"><input type="checkbox" name="generatorMotif" value="flower" checked /> 花</label>
+            <label class="motif-option"><input type="checkbox" name="generatorMotif" value="bird" /> 鸟</label>
+            <label class="motif-option"><input type="checkbox" name="generatorMotif" value="fish" checked /> 鱼</label>
+            <label class="motif-option"><input type="checkbox" name="generatorMotif" value="butterfly" /> 蝶</label>
+            <label class="motif-option"><input type="checkbox" name="generatorMotif" value="zodiac" /> 生肖</label>
+            <label class="motif-option"><input type="checkbox" name="generatorMotif" value="fu" checked /> 福字</label>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="generatorDensity">纹样密度</label>
+          <select id="generatorDensity">
+            <option value="simple">简洁</option>
+            <option value="medium" selected>中等</option>
+            <option value="complex">繁复</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="generatorPalette">色彩方案</label>
+          <select id="generatorPalette">
+            <option value="red" selected>单色红纸</option>
+            <option value="redgold">红金</option>
+            <option value="color">彩色点染</option>
+          </select>
+        </div>
+
+        <div class="generator-actions">
+          <button id="generatePaperCutBtn" type="button">重新生成</button>
+          <button id="downloadPaperCutBtn" type="button">导出 PNG</button>
+        </div>
+      </aside>
+
+      <div class="generator-canvas-card">
+        <div class="generator-canvas-header">
+          <h2>数字窗花生成结果</h2>
+          <span>Canvas generative art</span>
+        </div>
+
+        <div class="generator-canvas-wrap">
+          <canvas id="paperCutGeneratorCanvas" aria-label="数字窗花生成器画布"></canvas>
+        </div>
+
+        <p class="generator-caption" id="generatorCaption">
+          正在生成你的数字剪纸……
+        </p>
+      </div>
+    </div>
+
+    <div class="generator-note-card">
+      <p class="eyebrow">Generation Logic</p>
+      <h2>生成逻辑说明</h2>
+      <p>
+        生成器将剪纸的“折叠对称、镂空留白、吉祥纹样、地域风格”转化为代码参数。
+        用户每次改变参数或点击重新生成，都会得到一张新的数字窗花。
+      </p>
+
+      <div class="generator-logic-grid">
+        <div class="generator-logic-item">
+          <strong>地域风格</strong>
+          决定线条粗细、纹样比例、镂空密度和视觉气质。
+        </div>
+        <div class="generator-logic-item">
+          <strong>对称折数</strong>
+          通过旋转复制生成 4、6、8、12 折窗花结构。
+        </div>
+        <div class="generator-logic-item">
+          <strong>纹样元素</strong>
+          花、鸟、鱼、蝶、生肖、福字对应不同吉祥寓意。
+        </div>
+        <div class="generator-logic-item">
+          <strong>色彩方案</strong>
+          单色红纸强调传统民俗，红金强化节庆感，彩色点染呼应蔚县剪纸。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+
+  
+  <section class="motifgene-section" id="moduleb-motif-gene">
+    <div class="motifgene-header">
+      <p class="eyebrow">Part 2 · Module B</p>
+      <h2>纹样基因图谱</h2>
+      <p>
+        该部分将传统剪纸纹样拆解为可被代码重构的基础几何元素。
+        用户点击左侧纹样节点后，中间会显示对应的 SVG 几何重构图，右侧展示纹样寓意、结构逻辑和适合风格。
+        它用于说明本作品并非直接堆放照片，而是对剪纸视觉语言进行图形化、参数化和代码化转译。
+      </p>
+    </div>
+
+    <div class="motifgene-layout">
+      <div class="motifgene-card motif-map-card">
+        <div class="motif-card-title">
+          <h3>纹样节点图谱</h3>
+          <span>Click motif</span>
+        </div>
+        <div class="motif-node-map">
+          <svg id="motifGeneMapSvg" aria-label="剪纸纹样基因节点图"></svg>
+        </div>
+      </div>
+
+      <div class="motifgene-card motif-preview-card">
+        <div class="motif-card-title">
+          <h3>几何重构预览</h3>
+          <span>SVG reconstruction</span>
+        </div>
+        <div class="motif-preview-box">
+          <svg id="motifPreviewSvg" aria-label="纹样几何重构预览"></svg>
+        </div>
+        <p class="motif-preview-caption" id="motifPreviewCaption">
+          点击左侧纹样节点查看几何重构方式。
+        </p>
+      </div>
+
+      <aside class="motifgene-card motif-detail-card">
+        <p class="motif-detail-subtitle" id="motifDetailSubtitle">Motif Gene</p>
+        <h3 class="motif-detail-title" id="motifDetailTitle">鱼纹</h3>
+
+        <div class="motif-detail-block">
+          <strong>纹样寓意</strong>
+          <span id="motifDetailMeaning">年年有余。</span>
+        </div>
+
+        <div class="motif-detail-block">
+          <strong>结构逻辑</strong>
+          <span id="motifDetailStructure">中心轴对称 + 鳞片重复 + 尾部放射。</span>
+        </div>
+
+        <div class="motif-detail-block">
+          <strong>适合场景</strong>
+          <span id="motifDetailStyle">窗花 / 节庆剪纸。</span>
+        </div>
+
+        <div class="motif-detail-block">
+          <strong>适合风格</strong>
+          <span id="motifDetailSuitable">北方民俗型、彩色点染型。</span>
+        </div>
+
+        <div class="motif-geometry-list" id="motifDetailGeometry"></div>
+      </aside>
+    </div>
+
+    <div class="motifgene-note">
+      <h3>设计说明</h3>
+      <p>
+        “纹样基因图谱”的核心不是展示真实剪纸照片，而是把传统纹样拆成椭圆、贝塞尔曲线、弧线、三角阵列和文字剪影等基础图形单元。
+        这些图形单元可以继续服务于“数字窗花生成器”，使模块 B 形成从纹样拆解到纹样生成的完整艺术逻辑。
+      </p>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+
+  
+  <section class="transition-section" id="moduleb-transition">
+    <div class="transition-sticky">
+      <div class="transition-copy">
+        <p class="eyebrow">Part 2 · Module B / Module C</p>
+        <h2>从纹样到数据</h2>
+        <div class="transition-stage-name" id="transitionStageName">01 纹样生成</div>
+        <p class="transition-desc" id="transitionStageDesc">
+          红色碎片围绕中心排列，形成具有对称感的剪纸窗花，代表感性艺术语言。
+        </p>
+
+        <div class="transition-steps">
+          <div class="transition-step active">
+            <strong>1</strong>
+            <span>第一阶段：红色剪纸碎片聚合为窗花，承接模块 B 的纹样生成艺术。</span>
+          </div>
+          <div class="transition-step">
+            <strong>2</strong>
+            <span>第二阶段：窗花碎片散开并排列成地图感空间分布，连接地域分布数据。</span>
+          </div>
+          <div class="transition-step">
+            <strong>3</strong>
+            <span>第三阶段：碎片继续转化为柱状图和时间轴，进入模块 A 的理性分析。</span>
+          </div>
+        </div>
+
+        <div class="transition-progress-wrap">
+          <div class="transition-progress-label">
+            <span>滚动进度</span>
+            <span id="transitionProgressPercent">0%</span>
+          </div>
+          <div class="transition-progress-track">
+            <div class="transition-progress-bar" id="transitionProgressBar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="transition-visual">
+        <div class="transition-canvas-wrap">
+          <div id="transitionMapChart" aria-hidden="true"></div>
+          <canvas id="motifToDataCanvas" aria-label="从纹样到数据滚动叙事转场"></canvas>
+          <div class="transition-overlay-title">Scroll narrative · paper-cut fragments to data</div>
+        </div>
+
+        <p class="transition-caption">
+          向下滚动时，剪纸碎片会从“窗花纹样”过渡到“地图分布”，再进入“柱状图与时间轴”。
+          这个转场让模块 B 的感性图形和模块 A 的理性图表形成连续叙事。
+        </p>
+
+        <div class="transition-mini-chart-card">
+          <div class="transition-mini-chart-head">
+            <h3>同步数据小图</h3>
+            <span>ECharts animation</span>
+          </div>
+          <div id="transitionMiniChart"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+
+  <section class="chart-section intro-chart-section" id="modulea-intro">
+    <div class="section-header">
+      <p class="eyebrow">Part 3 · Module A</p>
+      <h1>模块 A：数据图表分析</h1>
+      <p class="section-desc">
+        以下四个图表从地域分布、入选批次、传承人画像和风格关系四个角度，
+        展示中国剪纸国家级非遗项目的宏观画像。
+      </p>
+    </div>
+  </section>
+
+
+  <section class="chart-section" id="chart1-region">
+    <div class="section-header">
+      <p class="eyebrow">Module A · Data Visualization</p>
+      <h1>中国剪纸国家级非遗项目地域分布图</h1>
+      <p class="section-desc">
+        基于中国剪纸国家级非遗项目清洗数据，共统计 56 项剪纸类国家级非遗项目。
+        左侧地图展示各省项目数量分布，右侧柱状图展示省份排名。
+      </p>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-card map-card">
+        <div class="chart-title-row">
+          <h2>各省项目分布</h2>
+          <span>单位：项</span>
+        </div>
+        <div id="paperCutMap" class="chart-box"></div>
+      </div>
+
+      <div class="chart-card rank-card">
+        <div class="chart-title-row">
+          <h2>省份数量排名</h2>
+          <span>Top ranking</span>
+        </div>
+        <div id="paperCutRank" class="chart-box"></div>
+      </div>
+    </div>
+
+    <div class="insight-panel">
+      <h2>图表洞察</h2>
+      <ol>
+        <li>辽宁省共有 5 项国家级剪纸项目，数量位居全国第一。</li>
+        <li>山东、山西、江苏、福建各有 4 项，形成第二梯队。</li>
+        <li>剪纸项目在北方民俗地区与东南沿海地区均有明显分布，呈现“北方集中、南方多点”的格局。</li>
+      </ol>
+    </div>
+  </section>
+<hr class="section-divider" />
+<section class="chart-section" id="chart2-timeline">
+    <div class="section-header">
+      <p class="eyebrow">Module A · Timeline Visualization</p>
+      <h1>中国剪纸入选批次演进时间轴</h1>
+      <p class="section-desc">
+        基于中国剪纸国家级非遗项目清洗数据，按照公布年份与批次统计 56 项剪纸项目的入选过程。
+        图表展示每批新增数量、累计数量，以及对应批次的项目明细。
+      </p>
+    </div>
+
+    <div class="timeline-tabs" id="timelineTabs" aria-label="批次时间轴按钮"></div>
+
+    <div class="chart-grid">
+      <div class="chart-card chart-main-card">
+        <div class="chart-title-row">
+          <h2>批次新增与累计趋势</h2>
+          <span>单位：项</span>
+        </div>
+        <div id="batchTrendChart" class="chart-box"></div>
+      </div>
+
+      <aside class="chart-card batch-detail-card">
+        <div class="detail-header">
+          <p id="selectedBatchLabel">当前批次</p>
+          <h2 id="selectedYearTitle">2006 第一批</h2>
+          <div class="stat-row">
+            <div>
+              <strong id="selectedNewCount">11</strong>
+              <span>本批新增</span>
+            </div>
+            <div>
+              <strong id="selectedCumulativeCount">11</strong>
+              <span>累计项目</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-list" id="batchProjectList"></div>
+      </aside>
+    </div>
+
+    <div class="insight-panel">
+      <h2>图表洞察</h2>
+      <ol>
+        <li>2008 年第二批新增 31 项，是中国剪纸国家级项目扩展最集中的阶段。</li>
+        <li>2006 年第一批入选 11 项，多为具有代表性的经典剪纸流派，奠定了国家级保护基础。</li>
+        <li>2011、2014、2021 年新增数量减少，说明后续批次更偏向补充地方特色与区域代表性项目。</li>
+      </ol>
+    </div>
+  </section>
+<hr class="section-divider" />
+<section class="chart-section" id="chart3-inheritor">
+    <div class="section-header">
+      <p class="eyebrow">Module A · Inheritor Profile</p>
+      <h1>剪纸国家级代表性传承人画像</h1>
+      <p class="section-desc">
+        基于中国剪纸国家级代表性传承人清洗数据，共统计 71 位传承人。
+        本图表从性别结构、公布批次、地域分布与项目关联四个角度展示剪纸传承群体画像。
+      </p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <span>传承人总数</span>
+        <strong id="kpiTotal">71</strong>
+      </div>
+      <div class="kpi-card">
+        <span>女性传承人</span>
+        <strong id="kpiFemale">45</strong>
+      </div>
+      <div class="kpi-card">
+        <span>男性传承人</span>
+        <strong id="kpiMale">26</strong>
+      </div>
+      <div class="kpi-card">
+        <span>覆盖省份</span>
+        <strong id="kpiProvince">-</strong>
+      </div>
+    </div>
+
+    <div class="chart-grid top-grid">
+      <div class="chart-card small-card">
+        <div class="chart-title-row">
+          <h2>性别结构</h2>
+          <span>Gender</span>
+        </div>
+        <div id="genderPieChart" class="chart-box"></div>
+      </div>
+
+      <div class="chart-card middle-card">
+        <div class="chart-title-row">
+          <h2>公布批次分布</h2>
+          <span>Batch</span>
+        </div>
+        <div id="batchBarChart" class="chart-box"></div>
+      </div>
+
+      <div class="chart-card note-card">
+        <h2>数据说明</h2>
+        <p>
+          传承人表中姓名、性别、项目、地区、批次字段完整，可用于画像分析。
+          出生年份与年龄段字段目前未系统补齐，因此本图不制作年龄结构图，避免用不完整数据进行误导性表达。
+        </p>
+      </div>
+    </div>
+
+    <div class="chart-grid bottom-grid">
+      <div class="chart-card">
+        <div class="chart-title-row">
+          <h2>传承人省份分布排名</h2>
+          <span>Province ranking</span>
+        </div>
+        <div id="provinceRankChart" class="chart-box large-chart"></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-title-row">
+          <h2>代表项目关联 Top 12</h2>
+          <span>Project relation</span>
+        </div>
+        <div id="projectRankChart" class="chart-box large-chart"></div>
+      </div>
+    </div>
+
+    <div class="filter-panel">
+      <div class="filter-title">
+        <h2>传承人卡片筛选</h2>
+        <p>点击筛选条件，可查看不同性别、批次或省份下的传承人列表。</p>
+      </div>
+
+      <div class="filters">
+        <label>
+          性别
+          <select id="genderFilter">
+            <option value="全部">全部</option>
+          </select>
+        </label>
+
+        <label>
+          批次
+          <select id="batchFilter">
+            <option value="全部">全部</option>
+          </select>
+        </label>
+
+        <label>
+          省份
+          <select id="provinceFilter">
+            <option value="全部">全部</option>
+          </select>
+        </label>
+
+        <label>
+          搜索
+          <input id="keywordFilter" type="search" placeholder="输入姓名 / 项目 / 地区" />
+        </label>
+
+        <button id="resetFilterBtn" type="button">重置筛选</button>
+      </div>
+
+      <div class="result-info" id="resultInfo">当前显示 71 位传承人</div>
+      <div class="inheritor-list" id="inheritorList"></div>
+    </div>
+
+    <div class="insight-panel">
+      <h2>图表洞察</h2>
+      <ol>
+        <li>女性传承人为 45 人，高于男性 26 人，体现剪纸技艺在民间手工艺传承中鲜明的女性参与特征。</li>
+        <li>第六批新增 24 位剪纸传承人，是当前六批中数量最多的一批，说明剪纸类传承人认定仍在持续扩展。</li>
+        <li>湖北、陕西各有 6 位传承人，河北、辽宁、山东、浙江、福建等省份也较为集中，说明剪纸传承具有明显的地域聚集特征。</li>
+      </ol>
+    </div>
+  </section>
+<hr class="section-divider" />
+<section class="chart-section" id="chart4-style-relation">
+    <div class="section-header">
+      <p class="eyebrow">Module A · Style Relation</p>
+      <h1>南北剪纸风格对比与流派关系图</h1>
+      <p class="section-desc">
+        基于 56 项中国剪纸国家级非遗项目风格辅助分类数据，将剪纸流派按地域系统和视觉风格进行重组，
+        通过风格统计、矩阵对比、节点关系图和项目列表展示南北剪纸及民族地域剪纸的风格差异。
+      </p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <span>项目总数</span>
+        <strong id="kpiTotal">56</strong>
+      </div>
+      <div class="kpi-card">
+        <span>地域系统</span>
+        <strong id="kpiRegion">3</strong>
+      </div>
+      <div class="kpi-card">
+        <span>风格类型</span>
+        <strong id="kpiStyle">4</strong>
+      </div>
+      <div class="kpi-card">
+        <span>最多风格</span>
+        <strong id="kpiTopStyle">南方细腻型</strong>
+      </div>
+    </div>
+
+    <div class="style-tabs" id="styleTabs" aria-label="风格筛选按钮"></div>
+
+    <div class="chart-grid top-grid">
+      <div class="chart-card">
+        <div class="chart-title-row">
+          <h2>风格类型数量对比</h2>
+          <span>Style count</span>
+        </div>
+        <div id="styleBarChart" class="chart-box"></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-title-row">
+          <h2>地域系统 × 风格矩阵</h2>
+          <span>Matrix</span>
+        </div>
+        <div id="styleMatrixChart" class="chart-box"></div>
+      </div>
+
+      <aside class="chart-card style-detail-card">
+        <p class="detail-label">当前风格</p>
+        <h2 id="detailStyleTitle">全部风格</h2>
+        <div class="detail-stat">
+          <strong id="detailStyleCount">56</strong>
+          <span>关联项目</span>
+        </div>
+        <div class="detail-text" id="detailStyleText">
+          点击上方风格按钮、柱状图或关系图节点，可查看对应风格的视觉特征、纹样标签、技法和色彩特征。
+        </div>
+      </aside>
+    </div>
+
+    <div class="chart-grid relation-grid">
+      <div class="chart-card relation-card">
+        <div class="chart-title-row">
+          <h2>南北剪纸流派关系网络</h2>
+          <span>Theme → Region → Style → Project</span>
+        </div>
+        <div id="relationGraphChart" class="chart-box relation-chart"></div>
+      </div>
+
+      <div class="chart-card project-card-panel">
+        <div class="chart-title-row">
+          <h2>代表项目列表</h2>
+          <span id="projectListCount">56 项</span>
+        </div>
+
+        <div class="project-list" id="projectList"></div>
+      </div>
+    </div>
+
+    <div class="insight-panel">
+      <h2>图表洞察</h2>
+      <ol>
+        <li>56 项剪纸项目可归为北方、南方、民族地域三类地域系统，其中北方 24 项、南方 22 项、民族地域 10 项。</li>
+        <li>南方细腻型数量最多，共 22 项；北方民俗型 20 项，说明南北风格在国家级剪纸项目中均占据重要位置。</li>
+        <li>彩色点染型集中在北方系统，民族图腾型集中在民族地域系统，体现了地域文化、工艺技法与视觉风格之间的强关联。</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>数据来源：中国非物质文化遗产网、文化和旅游部公开名单及项目清洗表。当前版本已接入模块 B 效果一“纸上生花”动态窗花与效果二“数字窗花生成器”与效果三“纹样基因图谱”与效果四“从纹样到数据”滚动叙事转场，后续可继续扩展数字窗花生成器、纹样基因图谱与滚动叙事交互。</p>
+  </footer>
+
+  <!-- 模块B 动态窗花逻辑 -->
+  <script src="./js/module-b-paperbloom.js"></script>
+  <script src="./js/module-b-generator.js"></script>
+  <script src="./js/module-b-motif-gene.js"></script>
+  <script src="./js/module-b-transition.js"></script>
+
+  <!-- 四个图表逻辑 -->
+  <script src="./js/chart1-region.js"></script>
+  <script src="./js/chart2-timeline.js"></script>
+  <script src="./js/chart3-inheritor.js"></script>
+  <script src="./js/chart4-style-relation.js"></script>
+</body>
+</html>

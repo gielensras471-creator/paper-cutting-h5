@@ -1,0 +1,372 @@
+/* 图表4：南北剪纸风格对比与流派关系图 */
+
+:root {
+  --paper-bg: #f8f1e7;
+  --card-bg: #fffdf9;
+  --ink: #2f2a27;
+  --muted: #78685f;
+  --red-dark: #8c1f28;
+  --red-main: #b83232;
+  --red-light: #d66a5a;
+  --gold: #c9a14a;
+  --blue-ink: #315d7a;
+  --green-ink: #46664f;
+  --purple-ink: #6b4f85;
+  --line: rgba(140, 31, 40, 0.16);
+  --shadow: 0 18px 45px rgba(70, 35, 20, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    "Microsoft YaHei",
+    "PingFang SC",
+    "Noto Sans SC",
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 16%, rgba(184, 50, 50, 0.08), transparent 32%),
+    radial-gradient(circle at 90% 12%, rgba(201, 161, 74, 0.13), transparent 28%),
+    linear-gradient(135deg, #fff9ef 0%, var(--paper-bg) 100%);
+}
+
+.chart-section {
+  width: min(1500px, 100%);
+  margin: 0 auto;
+  padding: 48px 32px 56px;
+}
+
+.section-header {
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.section-header h1 {
+  margin: 0 0 12px;
+  color: var(--red-dark);
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.section-desc {
+  max-width: 980px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
+  gap: 16px;
+  margin: 22px 0;
+}
+
+.kpi-card {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(255, 253, 249, 0.92);
+  box-shadow: 0 12px 30px rgba(70, 35, 20, 0.08);
+}
+
+.kpi-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.kpi-card strong {
+  display: block;
+  color: var(--red-dark);
+  font-size: clamp(24px, 3.5vw, 38px);
+  line-height: 1.1;
+}
+
+.style-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 22px;
+}
+
+.style-btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(140, 31, 40, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.92);
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(70, 35, 20, 0.08);
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.style-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(140, 31, 40, 0.36);
+}
+
+.style-btn.active {
+  color: #fff;
+  border-color: var(--red-dark);
+  background: linear-gradient(135deg, var(--red-dark), var(--red-light));
+}
+
+.chart-grid {
+  display: grid;
+  gap: 22px;
+  margin-bottom: 22px;
+}
+
+.top-grid {
+  grid-template-columns: minmax(360px, 1.05fr) minmax(360px, 1.05fr) minmax(300px, 0.8fr);
+  min-height: 390px;
+}
+
+.relation-grid {
+  grid-template-columns: minmax(0, 1.55fr) minmax(360px, 0.85fr);
+  min-height: 680px;
+}
+
+.chart-card,
+.insight-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 250, 243, 0.96)),
+    var(--card-bg);
+  box-shadow: var(--shadow);
+}
+
+.chart-card {
+  padding: 18px;
+}
+
+.chart-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(140, 31, 40, 0.045), transparent 40%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(140, 31, 40, 0.017) 0,
+      rgba(140, 31, 40, 0.017) 1px,
+      transparent 1px,
+      transparent 12px
+    );
+}
+
+.chart-title-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.chart-title-row h2,
+.insight-panel h2 {
+  margin: 0;
+  color: var(--red-dark);
+  font-size: 20px;
+}
+
+.chart-title-row span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.chart-box {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: calc(100% - 36px);
+  min-height: 310px;
+}
+
+.relation-chart {
+  min-height: 620px;
+}
+
+.style-detail-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-label {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.style-detail-card h2 {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: var(--red-dark);
+  font-size: 28px;
+}
+
+.detail-stat {
+  position: relative;
+  z-index: 1;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(140, 31, 40, 0.08);
+}
+
+.detail-stat strong {
+  display: block;
+  color: var(--red-dark);
+  font-size: 38px;
+  line-height: 1;
+}
+
+.detail-stat span {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.detail-text {
+  position: relative;
+  z-index: 1;
+  color: #5b4b43;
+  line-height: 1.85;
+  font-size: 14px;
+}
+
+.project-card-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-list {
+  position: relative;
+  z-index: 1;
+  overflow: auto;
+  padding-right: 4px;
+  max-height: 600px;
+}
+
+.project-item {
+  margin-bottom: 10px;
+  padding: 13px 14px;
+  border: 1px solid rgba(140, 31, 40, 0.12);
+  border-radius: 18px;
+  background: rgba(255, 253, 249, 0.88);
+}
+
+.project-item h3 {
+  margin: 0 0 8px;
+  color: var(--red-dark);
+  font-size: 17px;
+}
+
+.project-meta {
+  display: grid;
+  gap: 5px;
+  color: #5b4b43;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.badge {
+  display: inline-block;
+  width: fit-content;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(184, 50, 50, 0.10);
+  color: var(--red-dark);
+  font-size: 12px;
+}
+
+.badge.gold {
+  background: rgba(201, 161, 74, 0.16);
+  color: #7a5720;
+}
+
+.insight-panel {
+  margin-top: 22px;
+  padding: 20px 24px;
+  border-left: 6px solid var(--red-main);
+}
+
+.insight-panel h2 {
+  margin-bottom: 10px;
+}
+
+.insight-panel ol {
+  margin: 0;
+  padding-left: 22px;
+  color: #4d4038;
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+@media (max-width: 1200px) {
+  .top-grid,
+  .relation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .relation-chart {
+    min-height: 560px;
+  }
+
+  .project-list {
+    max-height: 520px;
+  }
+}
+
+@media (max-width: 760px) {
+  .chart-section {
+    padding: 36px 18px;
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .chart-box {
+    min-height: 360px;
+  }
+}

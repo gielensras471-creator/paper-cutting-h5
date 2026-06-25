@@ -1,0 +1,105 @@
+/* integrated-main.css：总页面导航与整合样式 */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+}
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(140, 31, 40, 0.14);
+  box-shadow: 0 8px 24px rgba(70, 35, 20, 0.08);
+}
+
+.site-nav a {
+  color: #8c1f28;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  transition: 0.2s ease;
+}
+
+.site-nav a:hover {
+  color: #fff;
+  background: linear-gradient(135deg, #8c1f28, #d66a5a);
+}
+
+.hero {
+  padding: 76px 32px 54px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(184, 50, 50, 0.12), transparent 32%),
+    radial-gradient(circle at 82% 16%, rgba(201, 161, 74, 0.18), transparent 28%),
+    linear-gradient(135deg, #fff9ef 0%, #f8f1e7 100%);
+}
+
+.hero .eyebrow {
+  margin: 0 0 10px;
+  color: #c9a14a;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.hero h1 {
+  margin: 0 0 18px;
+  color: #8c1f28;
+  font-size: clamp(34px, 5vw, 60px);
+  line-height: 1.16;
+}
+
+.hero p {
+  max-width: 860px;
+  margin: 0 auto;
+  color: #78685f;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.section-divider {
+  width: min(1440px, calc(100% - 64px));
+  margin: 0 auto;
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(140, 31, 40, 0.28), transparent);
+}
+
+.footer {
+  padding: 36px 24px;
+  text-align: center;
+  color: #78685f;
+  background: #fff9ef;
+  border-top: 1px solid rgba(140, 31, 40, 0.12);
+}
+
+@media (max-width: 760px) {
+  .hero {
+    padding: 56px 18px 40px;
+  }
+
+  .site-nav {
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .site-nav a {
+    white-space: nowrap;
+  }
+}

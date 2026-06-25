@@ -1,0 +1,292 @@
+/* module-b-motif-gene.css：模块B 效果三“纹样基因图谱” */
+
+.motifgene-section {
+  width: min(1400px, 100%);
+  margin: 0 auto;
+  padding: 72px 32px;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(184, 50, 50, 0.07), transparent 30%),
+    radial-gradient(circle at 88% 18%, rgba(201, 161, 74, 0.13), transparent 28%),
+    linear-gradient(135deg, #fff9ef 0%, #f8f1e7 100%);
+}
+
+.motifgene-header {
+  margin-bottom: 24px;
+}
+
+.motifgene-header .eyebrow {
+  margin: 0 0 8px;
+  color: #c9a14a;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.motifgene-header h2 {
+  margin: 0 0 12px;
+  color: #8c1f28;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.2;
+}
+
+.motifgene-header p {
+  max-width: 980px;
+  margin: 0;
+  color: #5b4b43;
+  line-height: 1.85;
+  font-size: 15px;
+}
+
+.motifgene-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.85fr) minmax(420px, 1.05fr) minmax(320px, 0.9fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.motifgene-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(140, 31, 40, 0.16);
+  border-radius: 28px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 250, 243, 0.96));
+  box-shadow: 0 18px 45px rgba(70, 35, 20, 0.12);
+}
+
+.motifgene-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(140, 31, 40, 0.045), transparent 40%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(140, 31, 40, 0.017) 0,
+      rgba(140, 31, 40, 0.017) 1px,
+      transparent 1px,
+      transparent 12px
+    );
+}
+
+.motifgene-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.motif-map-card,
+.motif-preview-card,
+.motif-detail-card {
+  padding: 20px;
+}
+
+.motif-card-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.motif-card-title h3 {
+  margin: 0;
+  color: #8c1f28;
+  font-size: 20px;
+}
+
+.motif-card-title span {
+  color: #78685f;
+  font-size: 13px;
+}
+
+.motif-node-map {
+  position: relative;
+  min-height: 560px;
+  border: 1px solid rgba(140, 31, 40, 0.12);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(184, 50, 50, 0.09), transparent 28%),
+    linear-gradient(135deg, rgba(255, 253, 249, 0.9), rgba(248, 241, 231, 0.9));
+  overflow: hidden;
+}
+
+.motif-node-map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.motif-center-node {
+  fill: #8c1f28;
+  filter: drop-shadow(0 8px 16px rgba(140, 31, 40, 0.22));
+}
+
+.motif-link {
+  stroke: rgba(140, 31, 40, 0.32);
+  stroke-width: 2;
+  stroke-dasharray: 6 8;
+}
+
+.motif-node {
+  cursor: pointer;
+}
+
+.motif-node circle {
+  fill: rgba(255, 253, 249, 0.96);
+  stroke: rgba(140, 31, 40, 0.32);
+  stroke-width: 2;
+  transition: fill 0.22s ease, stroke 0.22s ease, transform 0.22s ease;
+}
+
+.motif-node text {
+  fill: #4d4038;
+  font-size: 14px;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+
+.motif-node.active circle,
+.motif-node:hover circle {
+  fill: #8c1f28;
+  stroke: #c9a14a;
+}
+
+.motif-node.active text,
+.motif-node:hover text {
+  fill: #fffdf9;
+}
+
+.motif-preview-box {
+  min-height: 420px;
+  border: 1px solid rgba(140, 31, 40, 0.12);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.36), transparent 32%),
+    linear-gradient(135deg, #fff9ef, #f2e1d1);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+#motifPreviewSvg {
+  width: min(100%, 520px);
+  height: min(100%, 420px);
+}
+
+.motif-preview-caption {
+  margin: 14px 4px 0;
+  color: #5b4b43;
+  line-height: 1.75;
+  font-size: 14px;
+}
+
+.motif-detail-title {
+  margin: 0 0 8px;
+  color: #8c1f28;
+  font-size: 30px;
+}
+
+.motif-detail-subtitle {
+  margin: 0 0 18px;
+  color: #c9a14a;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.motif-detail-block {
+  margin-bottom: 14px;
+  padding: 14px 15px;
+  border-radius: 18px;
+  background: rgba(184, 50, 50, 0.08);
+  color: #4d4038;
+  line-height: 1.75;
+  font-size: 14px;
+}
+
+.motif-detail-block strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #8c1f28;
+}
+
+.motif-geometry-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.motif-geometry-item {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding: 12px;
+  border: 1px solid rgba(140, 31, 40, 0.12);
+  border-radius: 16px;
+  background: rgba(255, 253, 249, 0.84);
+}
+
+.motif-geometry-item span {
+  color: #8c1f28;
+  font-weight: 800;
+}
+
+.motif-geometry-item p {
+  margin: 0;
+  color: #5b4b43;
+  line-height: 1.65;
+  font-size: 13px;
+}
+
+.motifgene-note {
+  margin-top: 24px;
+  padding: 22px 24px;
+  border-left: 6px solid #b83232;
+  border-radius: 20px;
+  background: rgba(255, 253, 249, 0.92);
+  box-shadow: 0 12px 30px rgba(70, 35, 20, 0.08);
+}
+
+.motifgene-note h3 {
+  margin: 0 0 10px;
+  color: #8c1f28;
+  font-size: 20px;
+}
+
+.motifgene-note p {
+  margin: 0;
+  color: #4d4038;
+  line-height: 1.85;
+  font-size: 15px;
+}
+
+@media (max-width: 1180px) {
+  .motifgene-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .motif-node-map {
+    min-height: 480px;
+  }
+}
+
+@media (max-width: 700px) {
+  .motifgene-section {
+    padding: 56px 18px;
+  }
+
+  .motif-node-map {
+    min-height: 430px;
+  }
+
+  .motif-geometry-item {
+    grid-template-columns: 1fr;
+  }
+}
